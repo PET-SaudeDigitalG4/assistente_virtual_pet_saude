@@ -9,11 +9,3 @@ O usuário deve procurar a Unidade de Saúde onde realiza suas consultas. Após 
 
 Quais documentos são necessários para acesso aos medicamentos das Farmácias das Unidades Básicas de Saúde?
 Documento oficial com foto e CPF, Cartão Nacional de Saúde (Cartão SUS) vinculado ao município de Vitória da Conquista e receita médica válida.
-
-Onde ficam as Farmácias das Unidades Básicas de Saúde?
-
-
-Quais são os dias e horários de funcionamento das Farmácias das Unidades Básicas de Saúde?
-
-
-Quais são os contatos das Farmácias das Unidades Básicas de Saúde?

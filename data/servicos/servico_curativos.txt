@@ -1,0 +1,25 @@
+Serviço: Curativos
+
+Informações gerais:
+- Nos casos em que houver necessidade de realização de curativo simples, o usuário deverá procurar a Unidade de Saúde de referência do seu território, onde a equipe realizará a avaliação e prestará o atendimento necessário.
+- Caso, durante a avaliação, seja identificada a necessidade de curativo especial, o caso deverá ser encaminhado para avaliação médica. Após avaliação e indicação do profissional médico, será realizada a solicitação de regulação para acesso ao serviço especializado, conforme os fluxos estabelecidos pela Rede de Atenção à Saúde.
+
+Tipos de curativos:
+1. Curativo simples: É aquele realizado em ferimentos de menor complexidade, que geralmente não apresentam comprometimento profundo dos tecidos e não necessitam de materiais ou técnicas especializadas. Exemplos:
+- Pequenos cortes e escoriações;
+- Ferimentos superficiais;
+- Lesões com pouca secreção;
+- Troca de gazes e coberturas simples;
+- Cuidados com feridas superficiais em processo de cicatrização.
+- Esses procedimentos podem ser realizados pela equipe de enfermagem na Unidade de Saúde de referência, conforme avaliação e protocolos assistenciais.
+
+2. Curativo especial: É aquele indicado para lesões que apresentam maior complexidade e que necessitam de avaliação específica, acompanhamento sistemático e, muitas vezes, utilização de coberturas especiais e tecnologias específicas para favorecer a cicatrização. Exemplos:
+- Feridas crônicas de difícil cicatrização;
+- Lesões por pressão em estágios mais avançados;
+- Feridas com grande quantidade de secreção;
+- Feridas com perda significativa de tecido;
+- Lesões que necessitam de coberturas especiais ou outras tecnologias.
+- Nesses casos, é necessária avaliação do profissional médico para verificar a indicação e, quando pertinente, realizar a solicitação de regulação para o serviço especializado.
+ 
+INFORMAÇÃO IMPORTANTE!
+É importante destacar que a definição do tipo de curativo não deve ser feita pelo próprio usuário, mas pela equipe de saúde, após avaliação da lesão. A Unidade de Saúde de referência é a porta de entrada para essa avaliação, inclusive nos casos em que exista suspeita de necessidade de curativo especial.
