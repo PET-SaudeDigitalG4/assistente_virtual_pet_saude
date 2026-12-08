@@ -33,14 +33,24 @@ def get_llm() -> ChatGroq:
     CACHED_LLM = llm
     return CACHED_LLM
 
-def classify_input(llm, text: str) -> str:
-    chain = intent_prompt | llm | StrOutputParser()
-    result = chain.invoke({"input": text})
-    return result.strip().lower()
+GREETING_TEXT = "Olá! Sou o assistente virtual da Secretaria Municipal de Saúde de Vitória da Conquista. Como posso te ajudar?"
 
-def greeting_response(llm) -> str:
-    chain = greeting_prompt | llm | StrOutputParser()
-    return chain.invoke({}).strip()
+# Frases mais longas primeiro, para "bom dia" sair antes de "dia" etc.
+GREETINGS = sorted([
+    "bom dia", "boa tarde", "boa noite", "tudo bem", "tudo bom", "e ai", "e aí",
+    "oi", "ola", "olá", "opa", "eae", "salve", "hello", "hi",
+], key=len, reverse=True)
+
+def is_greeting(text: str) -> bool:
+    # Substitui a classificação por LLM: economiza 1 chamada ao Groq por mensagem.
+    # shortcut: lista fixa de saudações; mensagem com qualquer pergunta junto vai pro RAG (desejado). Ampliar a lista se aparecerem saudações não cobertas.
+    rest = " " + " ".join("".join(c if c.isalnum() else " " for c in text.lower()).split()) + " "
+    prev = None
+    while prev != rest:  # repete porque saudações vizinhas compartilham o espaço ("oi oi")
+        prev = rest
+        for g in GREETINGS:
+            rest = rest.replace(f" {g} ", " ")
+    return bool(text.strip()) and not rest.strip()
 
 def build_rag_chain(retriever: BaseRetriever) -> Runnable:
     llm = get_llm()
@@ -61,12 +71,8 @@ def run_rag(retriever: BaseRetriever, question: str) -> str:
     if not question or not question.strip():
         return "Digite uma pergunta válida."
 
-    llm = get_llm()
-    
-    intent = classify_input(llm, question)
-
-    if "greeting" in intent: 
-        return greeting_response(llm)
+    if is_greeting(question):
+        return GREETING_TEXT
 
     chain = build_rag_chain(retriever)
 

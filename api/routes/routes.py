@@ -7,7 +7,7 @@ from api.services.chat_service import ChatService
 router = APIRouter(prefix="/messages", tags=["Messages"])
 
 @router.post("/receive", response_model=MessageOut)
-async def receive_message(
+def receive_message(
     payload: MessageSchema,
     request: Request,
     db: Session = Depends(get_session),
@@ -15,6 +15,6 @@ async def receive_message(
     nlp_service = request.app.state.nlp_service
 
     service = ChatService(db, nlp_service)
-    response = await service.process_message(payload.id_wpp, payload.text)
+    response = service.process_message(payload.id_wpp, payload.text)
 
     return MessageOut(response=response.text, image_url=response.image_url)

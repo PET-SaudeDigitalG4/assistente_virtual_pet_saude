@@ -12,7 +12,7 @@ class ChatService:
         self.nlp = nlp_service
         self.config_service = ConfigService(db)
 
-    async def process_message(self, id_wpp: str, text: str) -> ChatResponse:
+    def process_message(self, id_wpp: str, text: str) -> ChatResponse:
         try:
             text = (text or "").strip()
 

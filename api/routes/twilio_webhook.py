@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import PlainTextResponse
 from sqlalchemy.orm import Session
 from xml.sax.saxutils import escape
@@ -17,7 +18,8 @@ async def whatsapp_webhook(request: Request, db: Session = Depends(get_db)):
 
     nlp_service = request.app.state.nlp_service
     chat_service = ChatService(db, nlp_service)
-    resposta = await chat_service.process_message(id_wpp, text)
+    # Twilio espera a resposta no corpo; roda em thread para não travar o loop dos outros usuários.
+    resposta = await run_in_threadpool(chat_service.process_message, id_wpp, text)
 
     safe_text = escape(resposta.text)
     media_xml = ""
