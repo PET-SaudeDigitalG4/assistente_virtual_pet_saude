@@ -1,17 +1,31 @@
+# Dokploy: sem ports/container_name. Domínios são configurados no painel
+# (api -> porta 8080, frontend -> porta 80). O bot fica só na rede interna.
 services:
+  bot:
+    build: .
+    restart: always
+    depends_on:
+      evolution-postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: "postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@evolution-postgres:5432/${BOT_DB_NAME:-pet_virtual_assistant_db}"
+      EVOLUTION_URL: "http://api:8080"
+      EVOLUTION_API_KEY: "${AUTHENTICATION_API_KEY}"
+    expose:
+      - "8000"
+
   api:
-    container_name: evolution_api
     image: evoapicloud/evolution-api:latest
     restart: always
     depends_on:
-      - redis
-      - evolution-postgres
-    ports:
-      - "127.0.0.1:8080:8080"
+      redis:
+        condition: service_started
+      evolution-postgres:
+        condition: service_healthy
     volumes:
       - evolution_instances:/evolution/instances
-    networks:
-      - evolution-net
     env_file:
       - .env
     environment:
@@ -19,39 +33,32 @@ services:
       DATABASE_PROVIDER: "postgresql"
       DATABASE_CONNECTION_URI: "postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@evolution-postgres:5432/${POSTGRES_DB}"
       DATABASE_CONNECTION_CLIENT_NAME: "evolution_api"
+      CACHE_REDIS_ENABLED: "true"
+      CACHE_REDIS_URI: "redis://redis:6379/6"
+      # Toda mensagem recebida vai para o bot pela rede interna
+      WEBHOOK_GLOBAL_ENABLED: "true"
+      WEBHOOK_GLOBAL_URL: "http://bot:8000/evolution_webhook"
+      WEBHOOK_GLOBAL_WEBHOOK_BY_EVENTS: "false"
+      WEBHOOK_EVENTS_MESSAGES_UPSERT: "true"
     expose:
       - "8080"
 
   frontend:
-    container_name: evolution_frontend
     image: evoapicloud/evolution-manager:latest
     restart: always
-    ports:
-      - "3000:80"
-    networks:
-      - evolution-net
+    expose:
+      - "80"
 
   redis:
-    container_name: evolution_redis
-    image: redis:latest
+    image: redis:7-alpine
     restart: always
-    command: >
-      redis-server --port 6379 --appendonly yes
+    command: redis-server --port 6379 --appendonly yes
     volumes:
       - evolution_redis:/data
-    networks:
-      evolution-net:
-        aliases:
-          - evolution-redis
-    expose:
-      - "6379"
 
   evolution-postgres:
-    container_name: evolution_postgres
     image: postgres:15
     restart: always
-    env_file:
-      - .env
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -64,17 +71,13 @@ services:
       - listen_addresses=*
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    networks:
-      - evolution-net
-    expose:
-      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
   evolution_instances:
   evolution_redis:
   postgres_data:
-
-networks:
-  evolution-net:
-    name: evolution-net
-    driver: bridge
